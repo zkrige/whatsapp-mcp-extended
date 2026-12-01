@@ -56,6 +56,5 @@ Run as non-root `appuser` in production.
 
 
 ### Chat names
-- `GetChatName` keeps the first real name it stores for a chat, so names are never re-read on a new message.
-- A group rename arrives as `events.GroupInfo`; `main.go` passes the new name to `MessageStore.RenameChat`. Before 2026-11-11 there was no handler, and Infinity Truck Hire stayed stored as "TipTop Rollout", so `list_chats` could not find it by name.
-- A group renamed before this fix keeps its old stored name until it is renamed again or the `chats` row is corrected by hand.
+- `GetChatName` keeps the first real name it stores for a chat and does not re-read it on later messages.
+- A group rename arrives as `events.GroupInfo`; `main.go` passes the new name to `MessageStore.RenameChat`.

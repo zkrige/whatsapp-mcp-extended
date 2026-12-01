@@ -76,19 +76,19 @@ func TestRenameChatReplacesTheStoredGroupName(t *testing.T) {
 	store := newTestMessageStore(t)
 	now := time.Date(2026, 11, 11, 12, 0, 0, 0, time.UTC)
 
-	if err := store.StoreChat("120363429161557280@g.us", "TipTop Rollout", now); err != nil {
+	if err := store.StoreChat("120363000000000001@g.us", "Old Group Name", now); err != nil {
 		t.Fatalf("store chat: %v", err)
 	}
-	if err := store.RenameChat("120363429161557280@g.us", "Infinity Truck Hire"); err != nil {
+	if err := store.RenameChat("120363000000000001@g.us", "New Group Name"); err != nil {
 		t.Fatalf("rename chat: %v", err)
 	}
 
 	var name string
 	var got time.Time
-	if err := store.db.QueryRow("SELECT name, last_message_time FROM chats WHERE jid = ?", "120363429161557280@g.us").Scan(&name, &got); err != nil {
+	if err := store.db.QueryRow("SELECT name, last_message_time FROM chats WHERE jid = ?", "120363000000000001@g.us").Scan(&name, &got); err != nil {
 		t.Fatalf("read chat: %v", err)
 	}
-	if name != "Infinity Truck Hire" {
+	if name != "New Group Name" {
 		t.Fatalf("name = %q, want the new group name", name)
 	}
 	if !got.Equal(now) {

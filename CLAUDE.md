@@ -12,7 +12,7 @@ WhatsApp MCP Server - a Model Context Protocol server enabling AI integration wi
 ┌─────────────────────┐     ┌─────────────────────┐     ┌─────────────────────┐
 │   whatsapp-bridge   │     │   whatsapp-mcp      │     │    webhook-ui       │
 │   (Go + whatsmeow)  │◄────│   (Python + MCP)    │     │   (HTML/JS SPA)     │
-│   Port: 28765       │     │   Ports: 8081,8082  │     │   Port: 8089        │
+│   Port: 8080        │     │   Ports: 8081,8082  │     │   Port: 8089        │
 └─────────────────────┘     └─────────────────────┘     └─────────────────────┘
          │                           │
          ▼                           ▼
@@ -147,19 +147,19 @@ Delivery: async with exponential backoff, HMAC-SHA256 signatures
 - Group: `{id}@g.us`
 
 ## Ports
-- 28765: Bridge REST API (mapped to 8180 in docker-compose). Dedicated non-default port to avoid clashing with other local dev tools on 8080; see `internal/config/config.go` (`APIPort` default) and `API_PORT` env var.
+- 8080: Bridge REST API (mapped to 8180 in docker-compose)
 - 8081: MCP SSE server
 - 8082: Gradio UI
 - 8089: Webhook management UI
 
 ## Environment Variables
-- `BRIDGE_HOST`: Go bridge hostname (default: localhost:28765, set to container name in docker)
+- `BRIDGE_HOST`: Go bridge hostname (default: localhost, set to container name in docker)
 - `GRADIO`: Enable/disable Gradio UI (true/false)
 - `DEBUG`: Enable debug logging
 
 ## Technology References and Security
 
-[docs/REFERENCE.md](docs/REFERENCE.md): whatsmeow, message ID and JID formats, MCP tool output, API auth, webhook URLs, media paths, rate limiting, CORS, containers. Read before changing any of those.
+[docs/REFERENCE.md](docs/REFERENCE.md): whatsmeow, message ID and JID formats, MCP tool output, API auth, webhook URLs, media paths, rate limiting, CORS, containers, chat names. Read before changing any of those.
 
 ## Code Standards
 
