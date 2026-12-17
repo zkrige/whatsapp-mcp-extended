@@ -309,9 +309,14 @@ func (c *Client) GetBlockedUsers() ([]localTypes.BlockedUser, error) {
 		return nil, fmt.Errorf("failed to get blocklist: %v", err)
 	}
 
-	blocked := blocklist.LIDs()
-	users := make([]localTypes.BlockedUser, len(blocked))
-	for i, jid := range blocked {
+	// Blocklist entries carry both a LID and (when known) a phone-number JID;
+	// prefer the phone-number JID so callers keep seeing @s.whatsapp.net.
+	users := make([]localTypes.BlockedUser, len(blocklist.Items))
+	for i, item := range blocklist.Items {
+		jid := item.PN
+		if jid.IsEmpty() {
+			jid = item.LID
+		}
 		users[i] = localTypes.BlockedUser{JID: jid.String()}
 	}
 	return users, nil
